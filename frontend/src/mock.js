@@ -141,3 +141,34 @@ export const heroData = {
   subtext: "From crispy dosas to filter coffee \u2014 experience tradition in every bite.",
   bg: "https://images.pexels.com/photos/35351659/pexels-photo-35351659.jpeg",
 };
+
+export const storyPanel = {
+  eyebrow: "01 / 02 \u2014 Our Heritage",
+  heading: "OUR STORY",
+  subheading: "Born on the streets of Madras.",
+  body: "From a single brass dabarah of frothy filter coffee in Mylapore to a quiet movement \u2014 four generations have served South India in every cup. We don't reinvent the classics. We protect them.",
+  stats: [
+    { value: "62+", label: "Years" },
+    { value: "08", label: "Outlets" },
+    { value: "100%", label: "Banana Leaf" },
+    { value: "\u221e", label: "Filter Coffee" },
+  ],
+  image: "https://images.pexels.com/photos/35351659/pexels-photo-35351659.jpeg",
+  badge: "Est. Madras",
+};
+
+export const menuPanel = {
+  eyebrow: "02 / 02 \u2014 The Madras Menu",
+  heading: "THE MENU",
+  subheading: "Hand-spread. Stone-ground. Slow-brewed.",
+  body: "Every dosa is a confession. Every biryani is a sermon. Every coffee is a small religion. Crafted by hand, served on banana leaf, with love and decoction.",
+  highlights: [
+    "Hand-Spread Dosas",
+    "Stone-Ground Chutneys",
+    "Brass Tumbler Coffee",
+    "Banana-Leaf Meals",
+  ],
+  image: "https://images.pexels.com/photos/20422121/pexels-photo-20422121.jpeg",
+  badge: "Crafted Slow",
+};
+

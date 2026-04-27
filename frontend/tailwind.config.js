@@ -21,6 +21,7 @@ module.exports = {
           greendeep: '#13391f',
           greenlight: '#2d8053',
           cream: '#fffaf0',
+          cream2: '#f6e0b0',
           ink: '#333333',
         },
         background: 'hsl(var(--background))',
