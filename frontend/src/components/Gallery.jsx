@@ -1,54 +1,92 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ZoomIn, X } from "lucide-react";
 import { galleryImages } from "../mock";
-import { Instagram } from "lucide-react";
 
 const Gallery = () => {
-  return (
-    <section id="gallery" className="relative bg-[#fff8e6] py-24 md:py-32">
-      <div className="max-w-[1500px] mx-auto px-5 md:px-10">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
-          <div>
-            <div className="font-body uppercase tracking-[0.3em] text-[11px] text-[#1f5e36]/70 mb-3 inline-flex items-center gap-2">
-              <Instagram size={14} /> @MADRASCAFE
-            </div>
-            <h2 className="font-display font-black text-[#1f5e36] text-[64px] md:text-[110px] leading-[0.85] tracking-[-0.03em]">
-              IN THE WILD
-            </h2>
-          </div>
-          <p className="font-accent italic text-[#1f5e36]/80 text-xl md:text-2xl max-w-sm">
-            Tag us. We&apos;ll repost your finest food crimes.
-          </p>
-        </div>
+  const [active, setActive] = useState(null);
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {galleryImages.map((src, i) => (
-            <motion.a
+  return (
+    <section className="relative bg-brand-gold py-20 md:py-28">
+      <div className="absolute inset-0 temple-pattern opacity-40" />
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12 md:mb-16"
+        >
+          <div className="font-display italic text-brand-green/80 text-lg mb-2">
+            — Experience —
+          </div>
+          <h2 className="font-heading font-extrabold text-brand-green text-4xl md:text-6xl tracking-tight">
+            A Visual Feast
+          </h2>
+          <p className="font-body text-brand-ink/80 max-w-xl mx-auto mt-4">
+            Banana leaves, brass tumblers, sizzling tawas — moments from our kitchen and counter.
+          </p>
+        </motion.div>
+
+        {/* Masonry-style grid */}
+        <div className="columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-5 [column-fill:_balance]">
+          {galleryImages.map((g, i) => (
+            <motion.button
               key={i}
-              href="#gallery"
+              onClick={() => setActive(g.src)}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
-              className="group relative aspect-square overflow-hidden rounded-[6px] bg-[#1f5e36]"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: (i % 6) * 0.05 }}
+              className={`group relative w-full mb-4 md:mb-5 break-inside-avoid block overflow-hidden rounded-3xl shadow-soft hover:shadow-softlg transition-all duration-300 ${
+                g.h === "tall" ? "aspect-[3/4]" : "aspect-[4/3]"
+              }`}
             >
-              <motion.img
-                src={src}
+              <img
+                src={g.src}
                 alt={`gallery-${i}`}
-                className="w-full h-full object-cover"
-                whileHover={{ scale: 1.08 }}
-                transition={{ duration: 0.5 }}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-[#1f5e36]/0 group-hover:bg-[#1f5e36]/40 transition-colors flex items-center justify-center">
-                <Instagram
-                  size={28}
-                  className="text-[#f3b700] opacity-0 group-hover:opacity-100 transition-opacity"
-                />
+              <div className="absolute inset-0 bg-brand-green/0 group-hover:bg-brand-green/40 transition-colors duration-300 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-white/95 text-brand-green flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300">
+                  <ZoomIn size={20} />
+                </div>
               </div>
-            </motion.a>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {active && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[180] bg-brand-greendeep/90 backdrop-blur-md flex items-center justify-center p-5"
+            onClick={() => setActive(null)}
+          >
+            <motion.img
+              key={active}
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              src={active}
+              alt="preview"
+              className="max-w-[90vw] max-h-[88vh] rounded-2xl shadow-softlg"
+            />
+            <button
+              aria-label="Close"
+              onClick={() => setActive(null)}
+              className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white text-brand-green flex items-center justify-center"
+            >
+              <X size={20} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

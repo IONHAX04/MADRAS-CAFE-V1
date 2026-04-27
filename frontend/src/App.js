@@ -1,55 +1,45 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import SplashScreen from "./components/SplashScreen";
-import SmoothScroll from "./components/SmoothScroll";
-import SparkCursor from "./components/SparkCursor";
+import ScrollProgress from "./components/ScrollProgress";
 import Navbar from "./components/Navbar";
-import HeroCarousel from "./components/HeroCarousel";
-import HorizontalScrollSection from "./components/HorizontalScrollSection";
-import MenuShowcase from "./components/MenuShowcase";
+import Hero from "./components/Hero";
+import SignatureDishes from "./components/SignatureDishes";
+import MenuCarousel from "./components/MenuCarousel";
+import About from "./components/About";
 import Gallery from "./components/Gallery";
-import MailingList from "./components/MailingList";
+import Locations from "./components/Locations";
+import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
-import FAB from "./components/FAB";
 import { Toaster } from "./components/ui/toaster";
 
 const Home = () => {
   return (
-    <div className="relative bg-white">
+    <div className="relative bg-brand-gold">
+      <ScrollProgress />
       <Navbar />
       <main>
-        <HeroCarousel />
-        <HorizontalScrollSection />
-        <MenuShowcase />
+        <Hero />
+        <SignatureDishes />
+        <MenuCarousel />
+        <About />
         <Gallery />
-        <MailingList />
+        <Locations />
+        <Testimonials />
       </main>
       <Footer />
-      <FAB />
     </div>
   );
 };
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1800);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <div className="App">
-      <SparkCursor />
-      {loading && <SplashScreen />}
-      <SmoothScroll>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-          </Routes>
-        </BrowserRouter>
-      </SmoothScroll>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+        </Routes>
+      </BrowserRouter>
       <Toaster />
     </div>
   );
