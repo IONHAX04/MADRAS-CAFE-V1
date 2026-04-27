@@ -5,8 +5,8 @@ import { signatureDishes } from "../mock";
 
 const SignatureDishes = () => {
   return (
-    <section className="relative bg-brand-gold py-20 md:py-28">
-      <div className="absolute inset-0 temple-pattern opacity-40" />
+    <section className="relative bg-white py-20 md:py-28">
+      <div className="absolute inset-0 temple-pattern opacity-30" />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -35,7 +35,7 @@ const SignatureDishes = () => {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: (i % 4) * 0.08 }}
               whileHover={{ y: -8 }}
-              className="group relative bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softlg transition-all duration-300"
+              className="group relative bg-white border border-brand-green/10 rounded-3xl overflow-hidden shadow-soft hover:shadow-softlg hover:border-brand-gold/40 transition-all duration-300"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img

@@ -15,7 +15,7 @@ import { Toaster } from "./components/ui/toaster";
 
 const Home = () => {
   return (
-    <div className="relative bg-brand-gold">
+    <div className="relative bg-white">
       <ScrollProgress />
       <Navbar />
       <main>

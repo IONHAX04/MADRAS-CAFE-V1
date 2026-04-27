@@ -30,8 +30,8 @@ const Testimonials = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="relative bg-brand-gold py-20 md:py-28 overflow-hidden">
-      <div className="absolute inset-0 temple-pattern opacity-40" />
+    <section className="relative bg-brand-cream py-20 md:py-28 overflow-hidden">
+      <div className="absolute inset-0 temple-pattern opacity-30" />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

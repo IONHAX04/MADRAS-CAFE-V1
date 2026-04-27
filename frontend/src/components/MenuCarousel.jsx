@@ -36,8 +36,9 @@ const MenuCarousel = () => {
   const items = menuCategories[active];
 
   return (
-    <section id="menu" className="relative bg-brand-gold py-20 md:py-28 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
+    <section id="menu" className="relative bg-brand-cream py-20 md:py-28 overflow-hidden">
+      <div className="absolute inset-0 temple-pattern opacity-30" />
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

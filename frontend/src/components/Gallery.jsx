@@ -7,8 +7,8 @@ const Gallery = () => {
   const [active, setActive] = useState(null);
 
   return (
-    <section className="relative bg-brand-gold py-20 md:py-28">
-      <div className="absolute inset-0 temple-pattern opacity-40" />
+    <section className="relative bg-white py-20 md:py-28">
+      <div className="absolute inset-0 temple-pattern opacity-25" />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
