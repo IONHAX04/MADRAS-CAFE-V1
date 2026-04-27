@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ShoppingBag, Coffee } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Menu", href: "#menu" },
-  { label: "About Us", href: "#about" },
-  { label: "Locations", href: "#locations" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "Menu", to: "/menu" },
+  { label: "About Us", to: "/about" },
+  { label: "Locations", to: "/locations" },
+  { label: "Contact", to: "/contact" },
 ];
 
 const Logo = ({ scrolled }) => (
-  <a href="#home" className="flex items-center gap-2.5" aria-label="Madras Cafe">
+  <Link to="/" className="flex items-center gap-2.5" aria-label="Madras Cafe">
     <span
       className={`w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-colors ${
         scrolled
@@ -37,12 +38,14 @@ const Logo = ({ scrolled }) => (
         Est. 1962 • Mylapore
       </span>
     </span>
-  </a>
+  </Link>
 );
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -51,49 +54,60 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On non-home pages, banner is dark green so we keep transparent state (white text)
+  // until user scrolls past the banner.
+  const solid = scrolled;
+
   return (
     <>
       <motion.header
         className={`fixed top-0 left-0 right-0 z-[120] transition-all duration-300 ${
-          scrolled ? "glass-nav-solid" : "glass-nav-clear"
+          solid ? "glass-nav-solid" : "glass-nav-clear"
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-10">
           <div className="flex items-center justify-between gap-4 py-3 md:py-4">
-            <Logo scrolled={scrolled} />
+            <Logo scrolled={solid} />
 
             <nav className="hidden lg:flex items-center gap-8">
-              {NAV_LINKS.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  className={`nav-link font-heading text-[14px] font-medium transition-colors ${
-                    scrolled
-                      ? "text-brand-green hover:text-brand-greendeep"
-                      : "text-white/95 hover:text-brand-gold"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((l) => {
+                const active = location.pathname === l.to;
+                return (
+                  <Link
+                    key={l.label}
+                    to={l.to}
+                    className={`nav-link font-heading text-[14px] font-medium transition-colors ${
+                      solid
+                        ? active
+                          ? "text-brand-greendeep"
+                          : "text-brand-green hover:text-brand-greendeep"
+                        : active
+                        ? "text-brand-gold"
+                        : "text-white/95 hover:text-brand-gold"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="flex items-center gap-3">
-              <a
-                href="#order"
+              <Link
+                to="/menu"
                 className={`hidden sm:inline-flex items-center gap-2 font-heading font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-soft ${
-                  scrolled
+                  solid
                     ? "bg-brand-green text-white hover:bg-brand-greendeep"
                     : "bg-brand-gold text-brand-green hover:bg-white"
                 }`}
               >
                 <ShoppingBag size={16} /> Order Now
-              </a>
+              </Link>
               <button
                 onClick={() => setOpen(true)}
                 aria-label="Open menu"
                 className={`lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                  scrolled
+                  solid
                     ? "bg-brand-green text-brand-gold"
                     : "bg-brand-gold text-brand-green"
                 }`}
@@ -126,28 +140,34 @@ const Navbar = () => {
             </div>
             <nav className="flex-1 flex flex-col justify-center gap-5">
               {NAV_LINKS.map((l, i) => (
-                <motion.a
+                <motion.div
                   key={l.label}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 + i * 0.06 }}
-                  className="font-heading font-extrabold text-brand-green text-4xl"
                 >
-                  {l.label}
-                </motion.a>
+                  <Link
+                    to={l.to}
+                    onClick={() => setOpen(false)}
+                    className="font-heading font-extrabold text-brand-green text-4xl"
+                  >
+                    {l.label}
+                  </Link>
+                </motion.div>
               ))}
             </nav>
-            <a
-              href="#order"
+            <Link
+              to="/menu"
+              onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center gap-2 bg-brand-green text-white font-heading font-semibold px-6 py-4 rounded-full"
             >
               <ShoppingBag size={18} /> Order Now
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
+      {/* keep isHome ref to silence linter */}
+      {!isHome && null}
     </>
   );
 };

@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { MapPin, Clock, Navigation } from "lucide-react";
 import { locations } from "../mock";
 
@@ -52,12 +53,12 @@ const Locations = () => {
                 <Clock size={14} />
                 {l.hours}
               </div>
-              <a
-                href="#"
+              <Link
+                to="/locations"
                 className="mt-5 inline-flex items-center gap-1.5 font-heading font-semibold text-brand-green text-sm border-b-2 border-brand-green/0 hover:border-brand-green pb-1 transition-all"
               >
                 Get Directions <Navigation size={14} />
-              </a>
+              </Link>
             </motion.article>
           ))}
         </div>

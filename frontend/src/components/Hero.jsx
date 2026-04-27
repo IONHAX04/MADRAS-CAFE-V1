@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ChevronRight, MapPin, Coffee, UtensilsCrossed, Cookie, Soup } from "lucide-react";
 import { heroData } from "../mock";
 
@@ -111,8 +112,8 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.75 }}
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
           >
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               className="group inline-flex items-center gap-2 bg-brand-gold text-brand-green font-heading font-semibold text-sm md:text-base px-7 py-3.5 rounded-full hover:bg-white transition-all duration-300 shadow-soft hover:shadow-softlg hover:-translate-y-0.5"
             >
               Explore Menu
@@ -120,13 +121,13 @@ const Hero = () => {
                 size={18}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </a>
-            <a
-              href="#locations"
+            </Link>
+            <Link
+              to="/locations"
               className="inline-flex items-center gap-2 bg-transparent text-white font-heading font-semibold text-sm md:text-base px-7 py-3.5 rounded-full border-2 border-white/80 hover:bg-white hover:text-brand-green transition-all duration-300"
             >
               <MapPin size={18} /> Visit Us
-            </a>
+            </Link>
           </motion.div>
 
           {/* Scroll indicator */}

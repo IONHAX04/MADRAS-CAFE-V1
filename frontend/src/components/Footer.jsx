@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Coffee, Mail, Phone, MapPin, ArrowUp, Send, Check } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
 
@@ -111,20 +112,19 @@ const Footer = () => {
             </div>
             <ul className="space-y-2.5 font-body text-white/85">
               {[
-                { label: "Home", href: "#home" },
-                { label: "Menu", href: "#menu" },
-                { label: "About Us", href: "#about" },
-                { label: "Locations", href: "#locations" },
-                { label: "Order Online", href: "#order" },
-                { label: "Privacy Policy", href: "#" },
+                { label: "Home", to: "/" },
+                { label: "Menu", to: "/menu" },
+                { label: "About Us", to: "/about" },
+                { label: "Locations", to: "/locations" },
+                { label: "Contact", to: "/contact" },
               ].map((q) => (
                 <li key={q.label}>
-                  <a
-                    href={q.href}
+                  <Link
+                    to={q.to}
                     className="hover:text-brand-gold transition-colors text-[15px]"
                   >
                     {q.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

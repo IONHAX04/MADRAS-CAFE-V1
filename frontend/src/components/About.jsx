@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, Award, Leaf, HandHeart } from "lucide-react";
 import { aboutContent } from "../mock";
 
@@ -102,12 +103,12 @@ const About = () => {
               ))}
             </div>
 
-            <a
-              href="#about"
+            <Link
+              to="/about"
               className="mt-9 inline-flex items-center gap-2 bg-brand-green text-white font-heading font-semibold px-6 py-3.5 rounded-full hover:bg-brand-greendeep transition-all duration-300 hover:shadow-soft hover:-translate-y-0.5"
             >
               Read More <ArrowRight size={18} />
-            </a>
+            </Link>
           </motion.div>
         </div>
       </div>
